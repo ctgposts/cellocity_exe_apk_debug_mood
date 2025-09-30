@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Phone body -->
+  <rect x="20" y="5" width="60" height="90" rx="8" ry="8" fill="#1a1a1a" stroke="#00ffff" stroke-width="2"/>
+  
+  <!-- Screen -->
+  <rect x="25" y="15" width="50" height="70" rx="4" ry="4" fill="#000000"/>
+  
+  <!-- Screen content - abstract colorful elements -->
+  <circle cx="50" cy="35" r="8" fill="#ff0000"/>
+  <rect x="35" y="50" width="30" height="5" rx="2" ry="2" fill="#00ff00"/>
+  <rect x="30" y="60" width="15" height="15" rx="3" ry="3" fill="#0000ff"/>
+  <rect x="55" y="60" width="15" height="15" rx="3" ry="3" fill="#ffff00"/>
+  
+  <!-- Home button -->
+  <circle cx="50" cy="85" r="3" fill="#ffffff"/>
+  
+  <!-- Neon glow effect -->
+  <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="blur"/>
+    <feFlood flood-color="#00ffff" flood-opacity="0.8" result="color"/>
+    <feComposite in="color" in2="blur" operator="in" result="coloredBlur"/>
+    <feMerge>
+      <feMergeNode in="coloredBlur"/>
+      <feMergeNode in="SourceGraphic"/>
+    </feMerge>
+  </filter>
+  
+  <g filter="url(#glow)">
+    <rect x="20" y="5" width="60" height="90" rx="8" ry="8" fill="none" stroke="#00ffff" stroke-width="1" opacity="0.7"/>
+  </g>
+</svg>

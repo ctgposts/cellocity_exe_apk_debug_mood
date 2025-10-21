@@ -2,7 +2,6 @@
 
 import 'package:flutter/material.dart';
 import 'dart:async';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'main.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -42,17 +41,32 @@ class _SplashScreenState extends State<SplashScreen>
     // Wait for animation to complete before navigating
     _controller.addStatusListener((status) {
       if (status == AnimationStatus.completed) {
-        Timer(const Duration(milliseconds: 500), () {
-          // Navigate directly to WebView after animation completes
+        Timer(const Duration(milliseconds: 300), () {
           if (mounted) {
             Navigator.pushReplacement(
               context,
-              MaterialPageRoute(
-                builder: (context) => const WebViewScreen(
-                  url: 'https://silent-dalmatian-901.convex.app',
+              PageRouteBuilder(
+                pageBuilder: (context, animation, secondaryAnimation) => const WebViewScreen(
+                  url: 'https://zany-partridge-964.convex.app',
                 ),
+                transitionDuration: const Duration(milliseconds: 500),
+                transitionsBuilder: (context, animation, secondaryAnimation, child) {
+                  return FadeTransition(
+                    opacity: animation,
+                    child: child,
+                  );
+                },
               ),
-            );
+            ).then((_) {}, onError: (error) {
+              if (mounted) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(
+                    content: Text('Failed to load the application'),
+                    backgroundColor: Colors.red,
+                  ),
+                );
+              }
+            });
           }
         });
       }
@@ -102,11 +116,11 @@ class _SplashScreenState extends State<SplashScreen>
                       ),
                     ],
                   ),
-                  child: Center(
-                    child: SvgPicture.asset(
-                      'smartphone_icon.svg',
-                      width: 80,
-                      height: 80,
+                  child: const Center(
+                    child: Icon(
+                      Icons.phone_iphone,
+                      size: 80,
+                      color: Colors.white,
                     ),
                   ),
                 ),
